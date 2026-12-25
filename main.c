@@ -101,13 +101,28 @@ int GetNumFromChar(char Character) {//a=1,b=2,c=3,d=4,e=5,f=6,g=7,h=8
     return -1;
 }
 
-int IsMoveValid(int Pos1, int Pos2, int Targ1, int Targ2) {
-    //TODO, get the board position and piece type from the first two ints, then, see if the piece can move to the targ
-}
-
 int CurTurn = 0;//0=white, 1= black
 
 int CheckMated = 0;
+
+int GetBoardPiece(int Targ1, int Targ2) {
+    for (int i = 0;i<64;i++) {
+        if (BoardPositions[i][0] == Targ1 && BoardPositions[i][i] == Targ2) {
+            return BoardPositions[i][2]
+        }
+    }
+    return -1;
+}
+
+int IsMoveValid(int PiecePos1, int PiecePos2, int TargetPos1, int TargetPos2) {
+    if (PiecePos1 >= 1 && PiecePos1 <= 8 && PiecePos2 >= 1 && PiecePos2 <= 8 && TargetPos1 >= 1 && TargetPos1 <= 8 && TargetPos2 >= 1 && TargetPos2 <= 8) {
+        int PieceOnSquare =  GetBoardPiece(PiecePos1,PiecePos2);
+    }
+
+    return 1; 
+
+}
+
 
 int main()
 {
@@ -130,4 +145,3 @@ int main()
 
     }    
 }
-
